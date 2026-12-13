@@ -1,0 +1,10 @@
+# Variables d'environnement pour la production
+# Décommentez ces lignes sur le serveur de production
+# SetEnv URL_BASE "http://192.168.106.49:9000/"
+# SetEnv MVC_MAIL_SERVER "mail.dombtsig.local"
+# SetEnv MVC_FROM_EMAIL "noreply@cds49.fr"
+
+RewriteEngine on
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?path=$1 [NC,L,QSA]

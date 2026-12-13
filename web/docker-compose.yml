@@ -1,0 +1,21 @@
+version: '3'
+
+services:
+  front:
+    build: .
+    container_name: front
+    environment:
+      - MVC_SERVER=192.168.10.16
+      - MVC_DB=ap3_jjj
+      - MVC_USER=ap3_jjj-1
+      - MVC_DEBUG=true
+      - URL_BASE=http://192.168.106.49:9000/
+      - MVC_MAIL_SERVER=mail.dombtsig.local
+      - MVC_FROM_EMAIL=noreply@cds49.fr
+    command: php -S 0.0.0.0:9000
+    volumes:
+      - .:/var/www/html/
+    restart: unless-stopped
+    # Le port 9000 n'est pas exposé car il est derrrière un reverse proxy (nginx). Accessible via front:9000, car dans le même réseau Docker.
+    # ports:
+    # - "9000:9000"
